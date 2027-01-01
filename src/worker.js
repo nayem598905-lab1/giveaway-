@@ -1,6 +1,3 @@
-const TELEGRAM_BOT_TOKEN = "AAErHE6d_Wjv2k-XKHTClhGLx6KAXL7vf1Y";
-const TELEGRAM_CHAT_ID = "9136630163";
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -17,7 +14,10 @@ export default {
       }
     });
 
-    if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    const token = env.TELEGRAM_BOT_TOKEN;
+    const chatId = env.TELEGRAM_CHAT_ID;
+
+    if (!token || !chatId) {
       return reply(500, {
         ok: false,
         message: "Telegram সেটিংস সম্পূর্ণ হয়নি।"
@@ -52,12 +52,12 @@ export default {
 
     try {
       const response = await fetch(
-        "https://api.telegram.org/bot" + TELEGRAM_BOT_TOKEN + "/sendMessage",
+        "https://api.telegram.org/bot" + token + "/sendMessage",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
+            chat_id: chatId,
             text: message
           })
         }

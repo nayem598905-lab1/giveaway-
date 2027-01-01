@@ -100,19 +100,10 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
         result.classList.add('show');
         result.scrollIntoView({behavior:'smooth',block:'nearest'});
       });
-      share.addEventListener('click', async () => {
-        const message = 'দেখো, Redmi 17 Pro-এর এই অফারটি! বিস্তারিত জানতে এখানে ক্লিক করো: ' + window.location.href;
-        if (navigator.share) {
-          try {
-            await navigator.share({ title: 'Redmi 17 Pro অফার', text: message });
-            hint.textContent = 'শেয়ার অপশন থেকে আপনার পছন্দের মেসেজ অ্যাপ বেছে পাঠাতে পারবেন।';
-          } catch (error) {
-            if (error.name !== 'AbortError') hint.textContent = 'শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
-          }
-        } else {
-          const smsUrl = 'sms:?body=' + encodeURIComponent(message);
-          window.location.href = smsUrl;
-        }
+      share.addEventListener('click', () => {
+        const link = encodeURIComponent(window.location.href);
+        window.location.href = 'fb-messenger://share/?link=' + link;
+        hint.textContent = 'Messenger অ্যাপ ইনস্টল করা থাকলে সেটি খুলবে।';
       });
     </script>
   </body>

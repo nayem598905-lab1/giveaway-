@@ -7,8 +7,8 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#09051b" />
-    <meta name="description" content="Redmi 17 Pro জিতে নিন — গখনই ্্লেইম ্রুন।" />
-    <title>Redmi 17 Pro জিতে নিন — গখনই ্্লেইম ্রুন</title>
+    <meta name="description" content="Redmi 17 Pro জিতে নিন — এখনই ক্লেইম করুন।" />
+    <title>Redmi 17 Pro জিতে নিন — এখনই ক্লেইম করুন</title>
     <style>
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
       :root{font-family:Inter,system-ui,sans-serif;color:#fff;background:#08051a;font-synthesis:none}
@@ -47,22 +47,22 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
       <section class="panel">
         <div class="orb"></div>
         <div class="video-wrap"><video src="https://raw.githubusercontent.com/nayem598905-lab1/giveaway-/main/InShot_20270101_155258608.mp4" autoplay muted loop playsinline preload="auto"></video></div>\n        <span class="tag">Redmi 17 Pro · বিশেষ উপহার</span>
-        <h1>Redmi 17 Pro জিতে নিন<br/><span style="color:#d78cff">গখনই ্্লেইম ্রুন</span></h1>
-        <p class="sub">্্যাম্পেইনিি চালিয়ে যেতে নিচের েপশনগুলো েনুসরণ ্রুন।</p>
+        <h1>Redmi 17 Pro জিতে নিন<br/><span style="color:#d78cff">এখনই ক্লেইম করুন</span></h1>
+        <p class="sub">ক্যাম্পেইনটি দেখতে নিচের দুটি বাটনে ক্লিক করুন।</p>
         <div class="actions">
-          <a class="action tracked" data-step="1" href={campaignLink} target="_blank" rel="noopener noreferrer"><span class="num">1</span> Continue to offer <span aria-hidden="true"> </span></a>
-          <a class="action tracked" data-step="2" href={campaignLink} target="_blank" rel="noopener noreferrer"><span class="num">2</span> View campaign <span aria-hidden="true"> </span></a>
-          <button class="action primary" id="congrats" type="button" disabled aria-disabled="true"><span class="num">3</span> Continue <span aria-hidden="true">→</span></button>
+          <a class="action tracked" data-step="1" href={campaignLink} target="_blank" rel="noopener noreferrer"><span class="num">1</span> অফারটি দেখুন <span aria-hidden="true"> </span></a>
+          <a class="action tracked" data-step="2" href={campaignLink} target="_blank" rel="noopener noreferrer"><span class="num">2</span> ক্যাম্পেইন দেখুন <span aria-hidden="true"> </span></a>
+          <button class="action primary" id="congrats" type="button" disabled aria-disabled="true"><span class="num">3</span> অভিনন্দন <span aria-hidden="true">→</span></button>
         </div>
-        <p class="progress" id="progress" aria-live="polite">Please click button 1 and button 2 to unlock button 3.</p>
+        <p class="progress" id="progress" aria-live="polite">৩ নম্বর বাটনটি চালু করতে ১ ও ২ নম্বর বাটনে ক্লিক করুন।</p>
         <section class="result" id="result" aria-live="polite">
           <div class="trophy" aria-hidden="true">🎉</div>
-          <h2>Congratulations!</h2>
-          <p>You've reached the sharing step. Invite three friends to check out the campaign too. Sharing does not guarantee a prize; please review the campaign's official terms and eligibility details.</p>
-          <button class="share" id="share" type="button">  &nbsp; Share with friends</button>
-          <p class="hint" id="share-hint">Facebook will open so you can choose how to share this campaign with your friends.</p>
+          <h2>অভিনন্দন! 🎉</h2>
+          <p>আপনি শেষ ধাপে পৌঁছে গেছেন! 🎁 Redmi 17 Pro-এর এই অফারটি আপনার বন্ধুদের সঙ্গেও শেয়ার করুন, যাতে তারাও অফারটি দেখতে পারে। নিচের বাটনে চাপ দিয়ে মেসেজের মাধ্যমে বন্ধুদের পাঠিয়ে দিন। পুরস্কার ও অংশগ্রহণের শর্ত জানতে ক্যাম্পেইনের নিয়ম দেখুন।</p>
+          <button class="share" id="share" type="button"> ✉ &nbsp; বন্ধুদের মেসেজে শেয়ার করুন</button>
+          <p class="hint" id="share-hint">শেয়ার অপশন খুলবে—সেখান থেকে মেসেজ অ্যাপ বেছে বন্ধুকে পাঠান।</p>
         </section>
-        <p class="fine">Please check the campaign's official rules, eligibility, and prize details before taking part.</p>
+        <p class="fine">অংশগ্রহণের আগে ক্যাম্পেইনের নিয়ম, যোগ্যতা ও পুরস্কারের বিস্তারিত দেখে নিন।</p>
       </section>
     </main>
     <script>
@@ -84,7 +84,7 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
         const count = completed.size;
         congrats.disabled = count !== 2;
         congrats.setAttribute('aria-disabled', String(count !== 2));
-        progress.textContent = count === 2 ? '✓ Both offer buttons clicked. Button 3 is now unlocked.' : 'Progress: ' + count + '/2 buttons clicked. Click both button 1 and button 2 to unlock button 3.';
+        progress.textContent = count === 2 ? '✓ দুটি বাটনেই ক্লিক হয়েছে। এবার অভিনন্দন বাটনে ক্লিক করুন।' : 'অগ্রগতি: ' + count + '/2। ৩ নম্বর বাটনটি চালু করতে দুটি বাটনেই ক্লিক করুন।';
       }
       trackedLinks.forEach((link) => {
         link.addEventListener('click', () => {
@@ -100,13 +100,18 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
         result.classList.add('show');
         result.scrollIntoView({behavior:'smooth',block:'nearest'});
       });
-      share.addEventListener('click', () => {
-        const facebookShareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
-        const popup = window.open(facebookShareUrl, '_blank', 'noopener,noreferrer');
-        if (!popup) {
-          window.location.href = facebookShareUrl;
+      share.addEventListener('click', async () => {
+        const message = 'দেখো, Redmi 17 Pro-এর এই অফারটি! বিস্তারিত জানতে এখানে ক্লিক করো: ' + window.location.href;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Redmi 17 Pro অফার', text: message });
+            hint.textContent = 'শেয়ার অপশন থেকে আপনার পছন্দের মেসেজ অ্যাপ বেছে পাঠাতে পারবেন।';
+          } catch (error) {
+            if (error.name !== 'AbortError') hint.textContent = 'শেয়ার করা যায়নি। আবার চেষ্টা করুন।';
+          }
         } else {
-          hint.textContent = 'Facebook opened. Choose your audience or friends there, then confirm the share yourself.';
+          const smsUrl = 'sms:?body=' + encodeURIComponent(message);
+          window.location.href = smsUrl;
         }
       });
     </script>

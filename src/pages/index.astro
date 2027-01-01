@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 const title = 'Xiaomi Redmi 17 giveaway';
+const claimUrl = '#claim';
 ---
 <!doctype html>
 <html lang="en">
@@ -22,6 +23,9 @@ const title = 'Xiaomi Redmi 17 giveaway';
           <p class="giveaway-word">giveaway</p>
         </header>
         <div class="hero-art"><img src="/file_000000000d2c92468b70411b97d9ce45.png" alt="Giveaway featured photograph" style="display:block;width:100%;height:100%;object-fit:contain;object-position:center;" /></div>
+        <a class="claim-button" href={claimUrl}>
+          <span class="gift-icon" aria-hidden="true">♧</span><span>claim now</span><span class="arrow" aria-hidden="true">→</span>
+        </a>
         <p class="small-note">Your chance to win something special</p>
       </section>
       <footer>© 2027 Giveaway campaign · <a href="#terms">Terms &amp; conditions</a></footer>

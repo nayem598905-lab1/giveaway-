@@ -156,16 +156,10 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
           submitButton.textContent = 'তথ্য জমা দিন';
         }
       });
-      share.addEventListener('click', async () => {
+      share.addEventListener('click', () => {
         const url = window.location.href;
-        const message = 'এই গিভঅ্যাওয়ে ক্যাম্পেইনটি দেখুন: ' + url;
-        if (navigator.share) {
-          try { await navigator.share({title:'Redmi 17 Pro গিভঅ্যাওয়ে',text:message,url}); }
-          catch (_) {}
-        } else {
-          window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent('এই গিভঅ্যাওয়ে ক্যাম্পেইনটি দেখুন'), '_blank', 'noopener');
-          hint.textContent = 'শেয়ার করার জন্য Telegram খুলেছে।';
-        }
+        window.location.href = 'fb-messenger://share/?link=' + encodeURIComponent(url);
+        hint.textContent = 'Messenger-এ শেয়ার করার অপশন খুলছে।';
       });
     </script>
   </body>

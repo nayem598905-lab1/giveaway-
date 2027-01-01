@@ -98,13 +98,6 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
       const progress = document.getElementById('progress');
       const trackedLinks = document.querySelectorAll('.tracked');
       const completed = new Set();
-      function loadProgress() {
-        try {
-          if (localStorage.getItem('redmi-giveaway-step-1') === 'clicked') completed.add('1');
-          if (localStorage.getItem('redmi-giveaway-step-2') === 'clicked') completed.add('2');
-        } catch (_) {}
-        updateProgress();
-      }
       function updateProgress() {
         const count = completed.size;
         trackedLinks.forEach((link) => {
@@ -128,11 +121,10 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
         link.addEventListener('click', () => {
           const step = link.dataset.step;
           completed.add(step);
-          try { localStorage.setItem('redmi-giveaway-step-' + step, 'clicked'); } catch (_) {}
           updateProgress();
         });
       });
-      loadProgress();
+      updateProgress();
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!form.reportValidity()) return;

@@ -14,10 +14,10 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
       :root{font-family:Inter,system-ui,sans-serif;color:#fff;background:#08051a;font-synthesis:none}
       *{box-sizing:border-box}
       body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#45206b 0,transparent 36%),radial-gradient(ellipse at 90% 85%,#17245d 0,transparent 38%),#08051a}
-      .wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px}
+      .wrap{min-height:100vh;display:block;padding:0}
       .panel{position:relative;isolation:isolate;width:min(100%,900px);padding:38px 28px 30px;border:1px solid #ffffff22;border-radius:30px;background:linear-gradient(145deg,#17102ceF,#0d0a21f5);box-shadow:0 25px 90px #0008,0 0 50px #9c42ff1c;text-align:center;overflow:hidden}
       .orb{position:absolute;z-index:-1;width:210px;height:210px;border-radius:50%;filter:blur(65px);background:#9b36ff55;top:-100px;right:-70px}
-      .video-wrap{width:100%;margin:0 auto 24px;overflow:visible;border:1px solid #ffffff2b;border-radius:20px;background:#000;box-shadow:0 14px 36px #0007}\n      .video-wrap video{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#000}\n      .tag{display:inline-flex;padding:8px 13px;border:1px solid #c68cff55;border-radius:99px;color:#d9b7ff;font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+      .video-wrap{width:100vw;height:100vh;margin:0 calc(50% - 50vw) 24px;overflow:hidden;border:0;border-radius:0;background:#000;box-shadow:none}\n      .video-wrap img{display:block;width:100%;height:100%;object-fit:contain;background:#000}\n      .tag{display:inline-flex;padding:8px 13px;border:1px solid #c68cff55;border-radius:99px;color:#d9b7ff;font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
       h1{margin:19px 0 8px;font-size:clamp(30px,7vw,44px);line-height:1.08;letter-spacing:-.055em}
       .sub{margin:0 auto 26px;max-width:390px;color:#bcb3d0;font-size:14px;line-height:1.7}
       .actions{display:grid;gap:13px;margin:25px 0}
@@ -44,7 +44,7 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
     <main class="wrap">
       <section class="panel">
         <div class="orb"></div>
-        <div class="video-wrap"><video controls autoplay muted playsinline preload="auto" poster=""><source src="https://qrmizbvkutnphdjauybn.supabase.co/storage/v1/object/sign/video3/InShot_20270101_151844974.mp4?token=eyJraWQiOiIyMjhmNjNhZi1lYzgwLTQ1YzYtYjFlMi1mNTM4MzZkOTc0MGYiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJ2aWRlbzMvSW5TaG90XzIwMjcwMTAxXzE1MTg0NDk3NC5tcDQiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4Nzk1MzU0LCJleHAiOjE4MzAzMzEzNTR9.RJuLu4q7oiN8EI3bIHZH87tnKOpA1Fpudx5Oivw_G3XXQ-7Px-1uukj-ruiGEW4S3Egc06cc58uMvGSIyltXCA" type="video/mp4" />Your browser does not support HTML5 video.</video></div>\n        <span class="tag">Xiaomi Redmi 17 · Giveaway</span>
+        <div class="video-wrap"><img src="https://qrmizbvkutnphdjauybn.supabase.co/storage/v1/object/sign/video3/InShot_20270101_153331713.gif?token=eyJraWQiOiIyMjhmNjNhZi1lYzgwLTQ1YzYtYjFlMi1mNTM4MzZkOTc0MGYiLCJhbGciOiJFUzI1NiJ9.eyJ1cmwiOiJ2aWRlbzMvSW5TaG90XzIwMjcwMTAxXzE1MzMzMTcxMy5naWYiLCJzY29wZSI6ImRvd25sb2FkIiwiaWF0IjoxNzk4Nzk2MjM2LCJleHAiOjE4MzAzMzIyMzZ9.SE6BHEHRcrOuHs0Br8x2I97ikrbnAdghBSjW2U0Pwn3U7RGh8_AYzt7vrZSHnW9SS6Dwowvv0AxWcELFCcpiCw" alt="Giveaway animation" /></div>\n        <span class="tag">Xiaomi Redmi 17 · Giveaway</span>
         <h1>Your next step<br/><span style="color:#d78cff">starts here</span></h1>
         <p class="sub">Choose one of the options below to continue with the campaign.</p>
         <div class="actions">

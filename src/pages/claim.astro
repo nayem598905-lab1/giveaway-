@@ -23,6 +23,8 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
       .actions{display:grid;gap:13px;margin:25px 0}
       .action{display:flex;align-items:center;justify-content:center;gap:12px;min-height:61px;padding:15px 18px;border:1px solid #c18cff55;border-radius:17px;background:linear-gradient(105deg,#3a1b64,#241644);color:#fff;text-decoration:none;font-size:15px;font-weight:750;box-shadow:inset 0 1px #ffffff20;transition:transform .18s,filter .18s}
       .action:hover{transform:translateY(-2px);filter:brightness(1.15)}
+      .action:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.55);transform:none;box-shadow:none}
+      .progress{min-height:20px;margin:-8px 0 12px;color:#cdb6e9;font-size:12px;line-height:1.5}
       .action.primary{border:0;background:linear-gradient(105deg,#a72fff,#ed43b6);box-shadow:0 12px 30px #b32be544}
       .num{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#ffffff20;font-size:12px}
       .result{display:none;margin-top:24px;padding:24px 18px;border:1px solid #c68cff55;border-radius:22px;background:linear-gradient(145deg,#241342,#17102e)}
@@ -46,16 +48,17 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
         <h1>Your next step<br/><span style="color:#d78cff">starts here</span></h1>
         <p class="sub">Choose one of the options below to continue with the campaign.</p>
         <div class="actions">
-          <a class="action" href={campaignLink} target="_blank" rel="noopener noreferrer"><span class="num">1</span> Continue to offer <span aria-hidden="true">↗</span></a>
-          <a class="action" href={campaignLink} target="_blank" rel="noopener noreferrer"><span class="num">2</span> View campaign <span aria-hidden="true">↗</span></a>
-          <button class="action primary" id="congrats" type="button"><span class="num">3</span> Continue <span aria-hidden="true">→</span></button>
+          <a class="action tracked" data-step="1" href={campaignLink} target="_blank" rel="noopener noreferrer"><span class="num">1</span> Continue to offer <span aria-hidden="true">↗</span></a>
+          <a class="action tracked" data-step="2" href={campaignLink} target="_blank" rel="noopener noreferrer"><span class="num">2</span> View campaign <span aria-hidden="true">↗</span></a>
+          <button class="action primary" id="congrats" type="button" disabled aria-disabled="true"><span class="num">3</span> Continue <span aria-hidden="true">→</span></button>
         </div>
+        <p class="progress" id="progress" aria-live="polite">Please click button 1 and button 2 to unlock button 3.</p>
         <section class="result" id="result" aria-live="polite">
           <div class="trophy" aria-hidden="true">🎉</div>
           <h2>Congratulations!</h2>
           <p>You've reached the sharing step. Invite three friends to check out the campaign too. Sharing does not guarantee a prize; please review the campaign's official terms and eligibility details.</p>
           <button class="share" id="share" type="button">↗ &nbsp; Share with friends</button>
-          <p class="hint" id="share-hint">Your phone's share menu may let you choose Messenger.</p>
+          <p class="hint" id="share-hint">Facebook will open so you can choose how to share this campaign with your friends.</p>
         </section>
         <p class="fine">Please check the campaign's official rules, eligibility, and prize details before taking part.</p>
       </section>
@@ -65,23 +68,43 @@ const campaignLink = 'https://asiafilm.org/4/b32ba9d07dfaf4ac4ace490e7bed3615';
       const congrats = document.getElementById('congrats');
       const share = document.getElementById('share');
       const hint = document.getElementById('share-hint');
+      const progress = document.getElementById('progress');
+      const trackedLinks = document.querySelectorAll('.tracked');
+      const completed = new Set();
+      function loadProgress() {
+        try {
+          if (localStorage.getItem('redmi-giveaway-step-1') === 'clicked') completed.add('1');
+          if (localStorage.getItem('redmi-giveaway-step-2') === 'clicked') completed.add('2');
+        } catch (_) {}
+        updateProgress();
+      }
+      function updateProgress() {
+        const count = completed.size;
+        congrats.disabled = count !== 2;
+        congrats.setAttribute('aria-disabled', String(count !== 2));
+        progress.textContent = count === 2 ? '✓ Both offer buttons clicked. Button 3 is now unlocked.' : 'Progress: ' + count + '/2 buttons clicked. Click both button 1 and button 2 to unlock button 3.';
+      }
+      trackedLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          const step = link.dataset.step;
+          completed.add(step);
+          try { localStorage.setItem('redmi-giveaway-step-' + step, 'clicked'); } catch (_) {}
+          updateProgress();
+        });
+      });
+      loadProgress();
       congrats.addEventListener('click', () => {
+        if (completed.size !== 2) return;
         result.classList.add('show');
         result.scrollIntoView({behavior:'smooth',block:'nearest'});
       });
-      share.addEventListener('click', async () => {
-        const shareData = {title:'Xiaomi Redmi 17 Giveaway',text:'Check out this campaign:',url:window.location.href};
-        try {
-          if (navigator.share && (!navigator.canShare || navigator.canShare(shareData))) {
-            await navigator.share(shareData);
-          } else if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(window.location.href);
-            hint.textContent = 'Campaign link copied. You can paste it into Messenger.';
-          } else {
-            hint.textContent = 'Copy this page link from your browser and share it in Messenger.';
-          }
-        } catch (error) {
-          if (error && error.name !== 'AbortError') hint.textContent = 'Sharing was unavailable. Copy this page link and send it in Messenger.';
+      share.addEventListener('click', () => {
+        const facebookShareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href);
+        const popup = window.open(facebookShareUrl, '_blank', 'noopener,noreferrer');
+        if (!popup) {
+          window.location.href = facebookShareUrl;
+        } else {
+          hint.textContent = 'Facebook opened. Choose your audience or friends there, then confirm the share yourself.';
         }
       });
     </script>
